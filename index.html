@@ -1629,6 +1629,126 @@
       .honor-list__level { text-align: left; white-space: normal; }
       .copyright-strip__label { border-right: none; padding-right: 0; width: 100%; }
     }
+
+    /* ============================================================
+       INK STYLE — 水墨统一（覆盖新增版块）
+    ============================================================ */
+    /* 毛笔分割线 */
+    .section__divider {
+      width: 120px;
+      height: 10px;
+      background: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6 C20 2 40 3 60 4.5 S100 7 118 3.5' fill='none' stroke='%231a1a1a' stroke-width='2.6' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M8 7 C30 5 70 6 112 5' fill='none' stroke='%231a1a1a' stroke-width='.8' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+    .papers .section__divider, .about .section__divider, .skills .section__divider {
+      background-color: transparent;
+      filter: invert(1);
+      opacity: .55;
+    }
+
+    /* 科研：宣纸卡片 + 墨晕角 */
+    .research-item {
+      background:
+        radial-gradient(420px 220px at 100% 0%, rgba(10,10,10,0.06), transparent 70%),
+        radial-gradient(260px 160px at 0% 100%, rgba(10,10,10,0.04), transparent 70%),
+        var(--rice-white);
+    }
+    .research-item::before { background: var(--charcoal); }
+    .research-item__index {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--ink-black);
+      text-shadow: 0 0 12px rgba(10,10,10,0.18);
+    }
+    .research-item__metrics {
+      background: none;
+      border: none;
+      gap: 0;
+    }
+    .metric {
+      background: none;
+      padding: 6px 22px 6px 22px;
+      position: relative;
+    }
+    .metric::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 4px; bottom: 4px;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, rgba(10,10,10,0.75) 18%, rgba(10,10,10,0.55) 70%, transparent);
+      border-radius: 2px;
+    }
+    .metric__num {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+    }
+
+    /* 项目：黑白水墨封面 + 卦象 */
+    .project__cover {
+      height: 160px;
+      background:
+        radial-gradient(140% 120% at 25% 30%, #3a3a3a 0%, #1a1a1a 45%, #0a0a0a 100%);
+    }
+    .project__cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .07;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .project__glyph {
+      font-size: 3.6rem;
+      color: rgba(240,236,228,0.20);
+      text-shadow: 0 0 18px rgba(240,236,228,0.12);
+      transform: translateX(-28%);
+    }
+    .project__gua {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,236,228,0.55);
+      z-index: 2;
+    }
+    .project__trigram { transition: opacity var(--transition-slow); }
+    .project:hover .project__trigram { opacity: .95; }
+    .project__meta { color: var(--amber-light); }
+    .project:hover { border-color: var(--ink-black); }
+    .project__role { color: var(--ink-black); }
+    .project__stack { border-top-style: solid; }
+
+    /* 荣誉：卦象标记 */
+    .honor-group__gua {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink-black);
+      margin-right: 12px;
+      opacity: .75;
+    }
+    .honor-group__title { border-bottom: none; position: relative; }
+    .honor-group__title::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.5 C60 1.5 140 2.5 200 3 S270 4.5 299 2.5' fill='none' stroke='%231a1a1a' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+    }
+    .honor-list__year { color: var(--smoke); font-family: var(--font-serif); font-size: 0.8rem; }
+
+    .copyright-strip {
+      background:
+        radial-gradient(300px 80px at 0% 50%, rgba(10,10,10,0.05), transparent 70%),
+        var(--rice-white);
+    }
   </style>
 </head>
 <body>
@@ -1725,7 +1845,7 @@
   <div class="research__list">
     <article class="research-item reveal">
       <div class="research-item__head">
-        <span class="research-item__index">01</span>
+        <span class="research-item__index">壹</span>
         <div>
           <h3 class="research-item__title">眼底疾病多标签识别</h3>
           <p class="research-item__sub">双眼融合与跨模态学习</p>
@@ -1748,7 +1868,7 @@
 
     <article class="research-item reveal">
       <div class="research-item__head">
-        <span class="research-item__index">02</span>
+        <span class="research-item__index">贰</span>
         <div>
           <h3 class="research-item__title">大模型与智能体系统</h3>
           <p class="research-item__sub">检索增强生成与多智能体协作</p>
@@ -1768,7 +1888,7 @@
 
     <article class="research-item reveal">
       <div class="research-item__head">
-        <span class="research-item__index">03</span>
+        <span class="research-item__index">叁</span>
         <div>
           <h3 class="research-item__title">社交媒体自杀风险检测</h3>
           <p class="research-item__sub">西南大学计算机与信息科学学院</p>
@@ -1839,13 +1959,24 @@
 
   <div class="works__grid">
     <article class="project reveal">
-      <div class="project__cover" style="--tone:#17202a">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="160" cy="80" r="46" fill="none" stroke="rgba(184,147,90,0.35)"/>
-          <circle cx="240" cy="80" r="46" fill="none" stroke="rgba(184,147,90,0.35)"/>
-          <path d="M160 80 L240 80" stroke="rgba(255,255,255,0.18)"/>
+          <defs>
+            <filter id="inkWash0" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash0)">
+            <ellipse cx="141" cy="85" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="251" cy="107" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">序</span>
+        <span class="project__gua">离 · 离为目</span>
         <span class="project__meta">AIC 2026 · 全国二等奖</span>
       </div>
       <div class="project__body">
@@ -1858,13 +1989,24 @@
     </article>
 
     <article class="project reveal reveal-delay-1">
-      <div class="project__cover" style="--tone:#101825">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="200" cy="80" r="56" fill="none" stroke="rgba(100,149,237,0.35)"/>
-          <circle cx="200" cy="80" r="30" fill="none" stroke="rgba(100,149,237,0.25)"/>
-          <path d="M0 80 H400" stroke="rgba(100,149,237,0.12)"/>
+          <defs>
+            <filter id="inkWash1" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="7"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash1)">
+            <ellipse cx="169" cy="105" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="239" cy="103" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">心</span>
+        <span class="project__gua">坎 · 坎为险</span>
         <span class="project__meta">计算机设计大赛 · 全国二等奖</span>
       </div>
       <div class="project__body">
@@ -1877,14 +2019,24 @@
     </article>
 
     <article class="project reveal reveal-delay-2">
-      <div class="project__cover" style="--tone:#13221a">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g stroke="rgba(120,180,120,0.3)" fill="none">
-            <circle cx="140" cy="60" r="6"/><circle cx="220" cy="45" r="6"/><circle cx="270" cy="105" r="6"/><circle cx="180" cy="115" r="6"/>
-            <path d="M140 60 L220 45 L270 105 L180 115 Z M140 60 L270 105"/>
+          <defs>
+            <filter id="inkWash2" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="11"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash2)">
+            <ellipse cx="197" cy="85" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="227" cy="99" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
           </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">农</span>
+        <span class="project__gua">坤 · 坤为地</span>
         <span class="project__meta">重庆市级大创 · 主持</span>
       </div>
       <div class="project__body">
@@ -1897,13 +2049,24 @@
     </article>
 
     <article class="project reveal">
-      <div class="project__cover" style="--tone:#14141e">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="200" cy="80" r="54" fill="none" stroke="rgba(255,255,255,0.18)"/>
-          <circle cx="200" cy="80" r="18" fill="rgba(255,255,255,0.06)"/>
-          <path d="M200 26 V134 M146 80 H254" stroke="rgba(255,255,255,0.1)"/>
+          <defs>
+            <filter id="inkWash3" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="5"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash3)">
+            <ellipse cx="155" cy="95" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="245" cy="105" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">医</span>
+        <span class="project__gua">巽 · 巽为入</span>
         <span class="project__meta">机器人大赛 · 全国三等奖</span>
       </div>
       <div class="project__body">
@@ -1915,12 +2078,24 @@
     </article>
 
     <article class="project reveal reveal-delay-1">
-      <div class="project__cover" style="--tone:#1a1520">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect x="110" y="30" width="180" height="100" fill="none" stroke="rgba(180,130,200,0.3)"/>
-          <path d="M110 60 H290 M130 82 H230 M130 104 H200" stroke="rgba(180,130,200,0.2)"/>
+          <defs>
+            <filter id="inkWash4" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="13"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash4)">
+            <ellipse cx="121" cy="95" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="221" cy="97" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">站</span>
+        <span class="project__gua">乾 · 乾为天</span>
         <span class="project__meta">已上线</span>
       </div>
       <div class="project__body">
@@ -1933,12 +2108,24 @@
     </article>
 
     <article class="project reveal reveal-delay-2">
-      <div class="project__cover" style="--tone:#100f1a">
+      <div class="project__cover">
         <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g fill="rgba(184,147,90,0.45)"><circle cx="200" cy="30" r="3"/><circle cx="160" cy="65" r="3"/><circle cx="240" cy="65" r="3"/><circle cx="200" cy="100" r="3"/><circle cx="200" cy="135" r="3"/></g>
-          <path d="M200 30 L160 65 L200 100 L240 65 Z M200 100 V135" fill="none" stroke="rgba(184,147,90,0.2)"/>
+          <defs>
+            <filter id="inkWash5" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="17"/>
+              <feDisplacementMap in="SourceGraphic" scale="38"/>
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+          <g filter="url(#inkWash5)">
+            <ellipse cx="149" cy="75" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
+            <ellipse cx="209" cy="93" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          </g>
+          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">教</span>
+        <span class="project__gua">震 · 震为动</span>
         <span class="project__meta">国家级大创 · 成员</span>
       </div>
       <div class="project__body">
@@ -1969,7 +2156,7 @@
   <div class="honor-groups">
   <div class="honor-col">
     <div class="honor-group reveal">
-      <h3 class="honor-group__title">荣誉称号</h3>
+      <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☰</span>荣誉称号</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2025 · 2026</span><span class="honor-list__name">国家奖学金</span><span class="honor-list__level">两次</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">2025—2026 学年综合考评</span><span class="honor-list__level">专业第一</span></li>
@@ -1979,7 +2166,7 @@
       </ul>
     </div>
     <div class="honor-group reveal reveal-delay-1">
-      <h3 class="honor-group__title">国家级竞赛</h3>
+      <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☲</span>国家级竞赛</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国机器人及人工智能大赛 · 人工智能创新赛</span><span class="honor-list__level">全国总决赛一等奖</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国大学生计算机设计大赛 · 大数据实践赛道</span><span class="honor-list__level">全国总决赛二等奖</span></li>
@@ -1990,7 +2177,7 @@
   </div>
   <div class="honor-col">
     <div class="honor-group reveal">
-      <h3 class="honor-group__title">省市级竞赛</h3>
+      <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☵</span>省市级竞赛</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">AIC 算法创新赛 · AI+软件创新赛道</span><span class="honor-list__level">省级一等奖</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">蓝桥杯 · C/C++ 程序设计大学 A 组</span><span class="honor-list__level">重庆赛区二等奖</span></li>
@@ -2005,7 +2192,7 @@
       </ul>
     </div>
     <div class="honor-group reveal reveal-delay-1">
-      <h3 class="honor-group__title">校级竞赛</h3>
+      <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☷</span>校级竞赛</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国国际大学生创新大赛 · 校内选拔赛</span><span class="honor-list__level">铜奖</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">“含弘杯”大学生创业计划竞赛</span><span class="honor-list__level">铜奖</span></li>
