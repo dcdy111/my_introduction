@@ -1077,13 +1077,13 @@
     }
 
     .contact__inner {
-      max-width: 700px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
     .contact__links {
       display: flex;
-      gap: 48px;
+      gap: 40px;
       margin-top: 60px;
       flex-wrap: wrap;
     }
@@ -1487,7 +1487,13 @@
     /* ============================================================
        PAPERS (additions)
     ============================================================ */
-    .paper-item__badge { min-width: 112px; text-align: center; }
+    .paper-item__badge { width: 132px; min-width: 0; padding-inline: 6px; letter-spacing: .18em; text-align: center; }
+    .paper-item__authors sup { font-size: .7em; margin-left: 1px; color: var(--amber-light); }
+    .nowrap { white-space: nowrap; }
+    .works { padding-bottom: clamp(48px, 5vw, 80px); }
+    .awards { padding-top: clamp(48px, 5vw, 80px); }
+    .about { padding-bottom: clamp(48px, 5vw, 80px); }
+    .skills { padding-top: clamp(48px, 5vw, 80px); }
     .paper-item__authors {
       font-size: 0.82rem;
       font-weight: 300;
@@ -1743,7 +1749,7 @@
       font-weight: 300;
       line-height: 2;
       color: var(--smoke);
-      max-width: 520px;
+      max-width: 640px;
       letter-spacing: 0.02em;
     }
 
@@ -2087,7 +2093,7 @@
         <span class="research-item__index">叁</span>
         <div>
           <h3 class="research-item__title">社交媒体自杀风险检测</h3>
-          <p class="research-item__sub">西南大学计算机与信息科学学院</p>
+          <p class="research-item__sub">Emoji 增强的情绪上下文建模</p>
         </div>
         <span class="research-item__date">2025.12 – 2026.09</span>
       </div>
@@ -2118,7 +2124,7 @@
         <h3 class="paper-item__title">GLMRF-Net: A Global–Local Multi-scale Residual Fusion Network for Binocular Fundus Disease Multi-label Classification</h3>
         <p class="paper-item__authors"><b>Haobo Zhang</b>, Xuan Yang, Liangming Wen</p>
         <p class="paper-item__venue">ISCEIC 2026 · The 7th International Symposium on Computer Engineering and Intelligent Communications</p>
-        <p class="paper-item__role">医学图像 · 双眼眼底 · 多标签分类</p>
+        <p class="paper-item__role">医学影像 · 双眼眼底 · 多标签分类</p>
         <details class="paper-item__abstract" hidden>
           <summary>摘要</summary>
           <p><!-- 待本人提供摘要 --></p>
@@ -2130,7 +2136,7 @@
       <div class="paper-item__badge">审稿中</div>
       <div class="paper-item__content">
         <h3 class="paper-item__title">CCEE-Net: Category-Conditioned Cross-Eye Evidence Extraction for Multi-Label Fundus Disease Diagnosis</h3>
-        <p class="paper-item__authors"><b>Haobo Zhang</b>†, Zhike Qiu†, Xuan Yang, Liangming Wen</p>
+        <p class="paper-item__authors"><b>Haobo Zhang</b><sup>†</sup>, Zhike Qiu<sup>†</sup>, Xuan Yang, Liangming Wen</p>
         <p class="paper-item__venue">Biomedical Signal Processing and Control</p>
         <p class="paper-item__role">跨眼证据 · 类别条件门控 · 多标签诊断</p>
         <details class="paper-item__abstract" hidden>
@@ -2205,6 +2211,7 @@
           <dt>获奖</dt><dd>AIC 算法创新赛全国总决赛二等奖</dd>
         </dl>
         <p class="project__stack">Vue 3 · TypeScript · Spring Boot · MySQL · FastAPI · PyTorch</p>
+        <div class="project__access"><a class="project__link" href="http://43.139.69.134:18080/" target="_blank" rel="noopener noreferrer">访问系统 →</a><span class="project__login">（需访问密码）</span></div>
       </div>
     </article>
 
@@ -2250,7 +2257,7 @@
           <dt>核心技术</dt><dd>按主题、子主题和文档分层检索，证据不足时改写关键词并二次检索。</dd>
           <dt>获奖</dt><dd>中国大学生计算机设计大赛全国总决赛二等奖</dd>
         </dl>
-        <div class="project__access"><a class="project__link" href="http://43.139.69.134/home" target="_blank" rel="noopener noreferrer">访问系统 →</a><span class="project__login">（需登录）</span></div>
+        <div class="project__access"><a class="project__link" href="http://43.139.69.134/login" target="_blank" rel="noopener noreferrer">访问系统 →</a><span class="project__login">（需登录）</span></div>
       </div>
     </article>
 
@@ -2295,8 +2302,9 @@
           <dt>核心技术</dt><dd>由 3 个子智能体分担问答、参数抽取和算子选择，数值计算交给代码执行。</dd>
           <dt>立项</dt><dd>重庆市级大学生创新创业训练计划项目</dd>
         </dl>
-        <!-- 待本人确认服务可访问 -->
+        <!-- 服务器暂不可访问（2026-12-13 复查），恢复后删掉注释符号即可重新显示：
         <a class="project__link" href="http://123.56.194.196:8080/#/login" target="_blank" rel="noopener noreferrer">访问平台 →</a>
+        -->
       </div>
     </article>
 
@@ -2334,7 +2342,7 @@
         <p class="project__cat">Medical Imaging · System</p>
         <h4 class="project__title">视网深诊 · 多标签眼底疾病诊断系统</h4>
         <p class="project__role">独立开发</p>
-        <p class="project__desc">完成系统开发、前后端联调与模型推理结果展示，打通病例输入、模型调用与多标签预测结果呈现。</p>
+        <p class="project__desc">完成前后端开发与联调，打通从病例录入、模型调用到多标签预测结果展示的完整流程。</p>
       </div>
     </article>
 
@@ -2367,7 +2375,7 @@
         </svg>
         <span class="project__glyph">站</span>
         <span class="project__gua">乾 · 乾为天</span>
-        <span class="project__meta">已上线</span>
+        <span class="project__meta">独立开发</span>
       </div>
       <!-- 待本人提供系统截图 -->
       <div class="project__body">
@@ -2375,8 +2383,9 @@
         <h4 class="project__title">ACM 算法研究实验室网站</h4>
         <p class="project__role">独立开发并上线</p>
         <p class="project__desc">将 Flask 动态网站迁移为静态化部署版本，完成 PC 与移动端适配，集中展示团队信息与算法研究成果。</p>
-        <!-- 待本人确认服务可访问 -->
+        <!-- 网站暂不可访问（2026-12-13 复查），恢复后删掉注释符号即可重新显示：
         <a class="project__link" href="https://swuacmlab.dpdns.org/" target="_blank" rel="noopener noreferrer">访问网站 →</a>
+        -->
       </div>
     </article>
 
@@ -2414,7 +2423,7 @@
         <p class="project__cat">National Innovation Project</p>
         <h4 class="project__title">星途科教 · 大数据驱动的科学教师培育工程</h4>
         <p class="project__role">项目成员（创业训练项目）</p>
-        <p class="project__desc">负责项目管理模式、风险预测及应对措施撰写，参与市场、行业与需求调研及市场预测数据分析。</p>
+        <p class="project__desc">负责撰写项目管理模式、风险预测与应对措施，参与市场、行业与需求调研，以及市场预测数据分析。</p>
       </div>
     </article>
   </div>
@@ -2516,13 +2525,12 @@
         西南大学商贸学院大数据管理与应用专业 <strong>2024 级</strong>本科生，中共预备党员。必修课加权平均分 <strong>89.36</strong>，必修课专业排名 <strong>10/200</strong>，2025—2026 学年综合考评专业第一，两次获得国家奖学金。
       </p>
       <p class="about__paragraph reveal reveal-delay-3">
-        研究兴趣集中在<strong>多模态大模型</strong>和<strong>智能体</strong>。我在双眼眼底疾病识别上做了 GLMRF-Net 和 CCEE-Net 两项工作，也独立开发过检索增强问答系统，主持过多智能体协作的知识图谱平台。目前在做 OCT 与眼底彩照的联合识别。
+        研究兴趣集中在<strong>多模态大模型</strong>和<strong>智能体</strong>。我在双眼眼底疾病识别上做了 <span class="nowrap">GLMRF-Net</span> 和 <span class="nowrap">CCEE-Net</span> 两项工作，也独立开发过检索增强问答系统，主持过多智能体协作的知识图谱平台。目前在做 OCT 与眼底彩照的联合识别。
       </p>
       <p class="about__paragraph reveal reveal-delay-4">
         我习惯把模型做成能用的系统：“瞳序”把两个模型接进医生复核流程，VIS4SRD 和智禾碳枢都已部署上线。课外担任 ACM 算法研究实验室负责人和班级学习委员。
       </p>
 
-      <p class="about__paragraph reveal">论文 3 篇：第一作者 / 共同第一作者 2 篇，已录用 2 篇、审稿中 1 篇。</p>
 
       <div class="about__stats reveal">
         <div class="about__stat">
@@ -2605,7 +2613,7 @@
       <span class="skill-tag">ConvNeXt</span>
       <span class="skill-tag">多标签分类</span>
       <span class="skill-tag">多模态融合</span>
-      <span class="skill-tag">医学图像</span>
+      <span class="skill-tag">医学影像</span>
     </div>
     <div class="skill-group reveal reveal-delay-2">
       <p class="skill-group__label">LLM &amp; Agent</p>
@@ -2640,7 +2648,7 @@
     <div class="section__divider reveal reveal-delay-2"></div>
     <p class="contact__intro reveal reveal-delay-2">
       欢迎围绕科研合作、推免交流和项目开发联系我。
-      <br>研究兴趣：多模态大模型、智能体（Agent）、医学影像。
+      <br>研究兴趣：多模态大模型、智能体（Agent）；已有科研积累集中在医学影像。
     </p>
 
     <div class="contact__links reveal">
@@ -2668,6 +2676,23 @@
         <div>
           <div class="contact-link__label">GitHub</div>
           <div class="contact-link__value">github.com/dcdy111</div>
+        </div>
+      </a>
+
+      <div class="contact__divider"></div>
+
+      <a href="resume-public.pdf" class="contact-link" target="_blank" rel="noopener">
+        <div class="contact-link__icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-link__label">Résumé</div>
+          <div class="contact-link__value">个人简历 · PDF</div>
         </div>
       </a>
     </div>
