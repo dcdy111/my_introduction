@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f0ece4' stroke='%23111111'/%3E%3Cpath d='M16 1a15 15 0 0 1 0 30a7.5 7.5 0 0 1 0-15a7.5 7.5 0 0 0 0-15' fill='%23111111'/%3E%3Ccircle cx='16' cy='8.5' r='2.3'/%3E%3Ccircle cx='16' cy='23.5' r='2.3' fill='%23f0ece4'/%3E%3C/svg%3E">
   <title>张浩博 · Haobo Zhang — Portfolio</title>
-  <meta name="description" content="张浩博 · 西南大学大数据管理与应用 2024 级本科 · 研究兴趣：多模态大模型、智能体、医学影像 · GLMRF-Net（ISCEIC 2026）· 国家奖学金 ×2">
+  <meta name="description" content="张浩博 · 西南大学大数据管理与应用 2024 级本科 · 研究兴趣：多模态大模型、智能体 · GLMRF-Net（ISCEIC 2026）· 国家奖学金 ×2">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,6 +217,8 @@
       background: var(--ink-black);
     }
 
+    @media (pointer: coarse) { #inkCursor, #inkCursorRing { display: none; } }
+
     .nav__mobile-menu {
       display: none;
       position: fixed;
@@ -228,6 +231,10 @@
       justify-content: center;
       gap: 40px;
     }
+
+    .nav__hamburger[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav__hamburger[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
 
     .nav__mobile-menu.open {
       display: flex;
@@ -287,6 +294,8 @@
       position: relative;
       z-index: 10;
       text-align: center;
+      max-width: 100%;
+      padding: 0 14px;
       pointer-events: none;
     }
 
@@ -303,7 +312,19 @@
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
+    .hero__seal {
+      font-family: var(--font-serif);
+      position: absolute;
+      left: 100%;
+      bottom: .04em;
+      width: .25em;
+      height: .25em;
+      transform: rotate(-3deg);
+    }
     .hero__title {
+      position: relative;
+      width: fit-content;
+      margin-inline: auto;
       font-family: var(--font-serif);
       font-size: clamp(3.5rem, 9vw, 8rem);
       font-weight: 300;
@@ -318,28 +339,61 @@
     }
 
     .hero__subtitle {
-      font-family: var(--font-sans);
-      font-size: clamp(0.75rem, 1.4vw, 0.95rem);
-      font-weight: 300;
-      letter-spacing: 0.25em;
-      color: rgba(255, 255, 255, 0.4);
-      margin-bottom: 20px;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      letter-spacing: .12em;
+      color: rgba(255, 255, 255, .8);
+      margin-bottom: 24px;
     }
 
     .hero__school-tag {
-      font-family: var(--font-display);
-      font-size: clamp(0.65rem, 1vw, 0.8rem);
-      font-weight: 300;
-      letter-spacing: 0.4em;
-      color: rgba(184, 147, 90, 0.5);
-      text-transform: uppercase;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.8;
+      text-wrap: balance;
+      letter-spacing: .05em;
+      color: var(--paper-white);
+    }
+    .hero__school-tag + .hero__school-tag { color: var(--amber-light); }
+    .hero__subtitle, .hero__school-tag {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 1s ease 0.45s, transform 1s ease 0.45s;
-      margin-bottom: 64px;
+      transform: translateY(12px);
+      transition: opacity .65s ease .25s, transform .65s ease .25s;
+    }
+    @media (max-width: 768px) {
+      .hero__subtitle { font-size: 15px; }
+      .hero__school-tag { font-size: 13px; letter-spacing: .01em; }
+      .hero__eyebrow { letter-spacing: .25em; }
+    }
+
+    .hero__links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+      pointer-events: auto;
+      font: 15px/1.5 var(--font-serif);
+      letter-spacing: .1em;
+      color: var(--paper-white);
+      opacity: 0;
+      transition: opacity .7s ease .45s;
+    }
+    .hero.visible .hero__links { opacity: 1; }
+    .hero__links a {
+      padding: 12px clamp(7px, 2.4vw, 24px);
+      transition: color var(--transition-base);
+    }
+    .hero__links a + a {
+      background: linear-gradient(transparent, var(--amber), transparent) left center / 1px 1.2em no-repeat;
+    }
+    .hero__links a:hover, .hero__links a:focus-visible {
+      color: var(--amber-light);
+      text-decoration: underline;
+      text-underline-offset: .5em;
+    }
+    @media (max-width: 480px) {
+      .hero__links { font-size: 14px; letter-spacing: 0; }
+      .hero__links a { padding-inline: 2vw; }
     }
 
     .hero__scroll-indicator {
@@ -356,11 +410,13 @@
       transition: opacity 1s ease 1s;
     }
 
+    .hero.visible .hero__scroll-indicator { opacity: 1; }
+
     .hero__scroll-indicator span {
       font-family: var(--font-display);
       font-size: 0.65rem;
       letter-spacing: 0.3em;
-      color: rgba(255, 255, 255, 0.25);
+      color: var(--silver);
       text-transform: uppercase;
     }
 
@@ -379,8 +435,7 @@
     .hero.visible .hero__eyebrow,
     .hero.visible .hero__title,
     .hero.visible .hero__subtitle,
-    .hero.visible .hero__school-tag,
-    .hero.visible .hero__scroll-indicator {
+    .hero.visible .hero__school-tag {
       opacity: 1;
       transform: translateY(0);
     }
@@ -912,12 +967,14 @@
       margin-bottom: 8px;
     }
 
+    .about__stat-number span { font: 1rem var(--font-serif); }
+    .about__stat:last-child .about__stat-label { letter-spacing: .04em; }
     .about__stat-label {
       font-family: var(--font-sans);
       font-size: 0.7rem;
       font-weight: 400;
       letter-spacing: 0.2em;
-      color: rgba(255,255,255,0.3);
+      color: var(--silver);
       text-transform: uppercase;
     }
 
@@ -1286,6 +1343,32 @@
     /* ============================================================
        RESEARCH SECTION
     ============================================================ */
+    .statement {
+      background: var(--rice-white);
+      display: grid;
+      grid-template-columns: auto minmax(0, 44em);
+      justify-content: center;
+      align-items: start;
+      gap: clamp(32px, 7vw, 110px);
+      padding-block: clamp(56px, 6vw, 96px);
+    }
+    .statement .section__title { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
+    .statement .section__title span {
+      font: italic 1.25rem var(--font-display);
+      letter-spacing: .06em;
+      color: var(--amber-dark);
+      white-space: nowrap;
+    }
+    .statement .section__divider { margin-bottom: 0; }
+    .statement p {
+      font: 400 clamp(1rem, 1.2vw, 1.125rem)/2.1 var(--font-serif);
+      letter-spacing: .035em;
+      text-align: justify;
+    }
+    @media (max-width: 900px) {
+      .statement { grid-template-columns: 1fr; gap: 24px; }
+    }
+
     .research { background: var(--paper-white); }
 
     .research__list {
@@ -1413,6 +1496,10 @@
       letter-spacing: 0.02em;
     }
     .paper-item__authors b { color: var(--pure-white); font-weight: 500; }
+    .paper-item__abstract { margin-top: 14px; font-size: .9rem; }
+    .paper-item__abstract summary { cursor: pointer; color: var(--amber-light); }
+    .paper-item__abstract p { margin-top: 10px; color: var(--paper-white); line-height: 1.8; }
+
     .papers__note {
       margin-top: 20px;
       font-size: 0.72rem;
@@ -1423,8 +1510,14 @@
     /* ============================================================
        PROJECT CARDS
     ============================================================ */
+    .works__heading {
+      margin-top: 48px;
+      font: 500 1.35rem var(--font-serif);
+      letter-spacing: .12em;
+    }
     .works .works__grid {
-      grid-template-columns: repeat(3, 1fr);
+      margin-top: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
     }
     .project {
@@ -1516,6 +1609,8 @@
       letter-spacing: 0.04em;
       border-top: 1px dashed var(--mist);
     }
+    .project__access { margin-top: auto; padding-top: 10px; }
+    .project__login { font-size: .78rem; color: var(--smoke); }
     .project__link {
       margin-top: auto;
       padding-top: 10px;
@@ -1573,6 +1668,49 @@
       padding-bottom: 14px;
       margin-bottom: 6px;
       border-bottom: 1px solid var(--charcoal);
+    }
+    .honor-group--wide { grid-column: 1 / -1; }
+    @media (min-width: 961px) {
+      .honor-group--wide ul { display: grid; grid-template-columns: 1fr 1fr; gap: 84px; }
+      .honor-group--wide .honor-list li { border-bottom: none; }
+    }
+    #honorToggle {
+      display: block;
+      margin: 32px auto 0;
+      padding: 12px 20px;
+      font: 500 1rem var(--font-serif);
+      color: var(--charcoal);
+      letter-spacing: .14em;
+      border-block: 1px solid var(--stone);
+    }
+    #honorToggle::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 0 4px 14px;
+      border: solid var(--amber-dark);
+      border-width: 0 1px 1px 0;
+      transform: rotate(45deg);
+      transition: transform var(--transition-base);
+    }
+    #honorToggle[aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: 0; }
+    .honor-scroll {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows .65s ease, opacity .4s ease, visibility .65s;
+    }
+    .honor-scroll > div { overflow: hidden; min-height: 0; }
+    .honor-scroll .honor-groups { margin-top: 32px; }
+    .honor-scroll:not([inert]) {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .honor-scroll, #honorToggle::after { transition: none; }
     }
     .honor-list { list-style: none; }
     .honor-list li {
@@ -1693,6 +1831,20 @@
       background:
         radial-gradient(140% 120% at 25% 30%, #3a3a3a 0%, #1a1a1a 45%, #0a0a0a 100%);
     }
+    .works__grid--primary .project__cover { height: clamp(196px, 16vw, 240px); }
+    .works__grid--other .project__cover { height: 124px; }
+    .works__grid--other .project__body { padding: 18px 20px; gap: 6px; }
+    .works__grid--other .project__title { font-size: 1.02rem; }
+    .project__facts {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      font-size: .85rem;
+      line-height: 1.75;
+      margin-block: 10px;
+      color: var(--smoke);
+    }
+    .project__facts dt { font-family: var(--font-serif); color: var(--ink-black); font-weight: 600; }
     .project__cover::after {
       content: '';
       position: absolute;
@@ -1704,9 +1856,11 @@
     }
     .project__glyph {
       font-size: 3.6rem;
-      color: rgba(240,236,228,0.20);
-      text-shadow: 0 0 18px rgba(240,236,228,0.12);
-      transform: translateX(-28%);
+      color: rgba(240,236,228,0.58);
+      text-shadow: 0 1px 8px #111;
+      position: absolute;
+      left: 42%;
+      transform: translateX(-50%);
     }
     .project__gua {
       position: absolute;
@@ -1715,8 +1869,23 @@
       font-family: var(--font-serif);
       font-size: 0.72rem;
       letter-spacing: 0.2em;
-      color: rgba(240,236,228,0.55);
+      color: rgba(240,236,228,0.78);
       z-index: 2;
+    }
+    .project__cover .project__symbol {
+      inset: 44% 5% auto auto;
+      width: clamp(46px, 16%, 68px);
+      height: auto;
+      translate: 0 -50%;
+    }
+    .project__cover > svg:first-child { opacity: .75; }
+    .project__cover::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 36%;
+      background: linear-gradient(transparent, rgba(10,10,10,.9));
+      z-index: 1;
     }
     .project__trigram { transition: opacity var(--transition-slow); }
     .project:hover .project__trigram { opacity: .95; }
@@ -1785,7 +1954,7 @@
     <li><a href="#about">关于</a></li>
     <li><a href="#contact">联系</a></li>
   </ul>
-  <button class="nav__hamburger" id="navHamburger" aria-label="打开菜单" aria-expanded="false">
+  <button class="nav__hamburger" id="navHamburger" aria-label="打开菜单" aria-expanded="false" aria-controls="navMobileMenu">
     <span></span>
     <span></span>
     <span></span>
@@ -1794,12 +1963,12 @@
 
 <!-- Mobile menu -->
 <div class="nav__mobile-menu" id="navMobileMenu" role="dialog" aria-modal="true" aria-label="移动端菜单">
-  <a href="#research" onclick="closeMobileMenu()">科研</a>
-  <a href="#papers" onclick="closeMobileMenu()">论文</a>
-  <a href="#works" onclick="closeMobileMenu()">项目</a>
-  <a href="#awards" onclick="closeMobileMenu()">荣誉</a>
-  <a href="#about" onclick="closeMobileMenu()">关于</a>
-  <a href="#contact" onclick="closeMobileMenu()">联系</a>
+  <a href="#research">科研</a>
+  <a href="#papers">论文</a>
+  <a href="#works">项目</a>
+  <a href="#awards">荣誉</a>
+  <a href="#about">关于</a>
+  <a href="#contact">联系</a>
 </div>
 
 <!-- ============================================================
@@ -1812,16 +1981,35 @@
 
   <div class="hero__content">
     <p class="hero__eyebrow">Haobo Zhang · Southwest University</p>
-    <h1 class="hero__title">张浩博</h1>
-    <p class="hero__subtitle">多模态大模型 · 智能体 · 医学影像</p>
+    <h1 class="hero__title">张浩博<svg class="hero__seal" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <filter id="sealGrain">
+          <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+        </filter>
+      </defs>
+      <g filter="url(#sealGrain)">
+        <rect x="2" y="2" width="44" height="44" rx="3" fill="#b2312a"/>
+        <rect x="5" y="5" width="38" height="38" rx="1" stroke="#f0ece4" fill="none" stroke-width="1.5"/>
+        <text x="24" y="31" text-anchor="middle" fill="#f0ece4" font-size="18" font-weight="700" letter-spacing="0" transform="translate(0 -14) scale(1 1.6)">浩博</text>
+      </g>
+    </svg></h1>
+    <p class="hero__subtitle">多模态大模型 · 智能体</p>
     <p class="hero__school-tag">西南大学 · 大数据管理与应用 · 2024 级本科</p>
-    <p class="hero__school-tag">必修课专业排名 10/200 · 国家奖学金 ×2 · 一作论文 ISCEIC 2026 已录用</p>
+    <p class="hero__school-tag">必修课专业排名 10/200 ｜ 国家奖学金 ×2</p>
+    <p class="hero__school-tag">第一作者论文 1 篇已录用 · 共同第一作者论文 1 篇审稿中</p>
+    <div class="hero__links">
+      <a href="#research">科研经历</a>
+      <a href="#papers">学术论文</a>
+      <a href="resume-public.pdf" target="_blank" rel="noopener">个人简历</a>
+      <a href="#contact">联系我</a>
+    </div>
   </div>
 
-  <div class="hero__scroll-indicator" aria-hidden="true">
+  <a class="hero__scroll-indicator" href="#research" aria-label="向下浏览科研经历">
     <span>Scroll</span>
-    <div class="hero__scroll-line"></div>
-  </div>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
 </section>
 
 <!-- ============================================================
@@ -1833,6 +2021,14 @@
     写能复现的实验，做能上线的系统
   </p>
 </div>
+
+<section class="section statement" id="statement" aria-labelledby="statementTitle">
+  <div>
+    <h2 class="section__title" id="statementTitle">研究自述 <span>· Statement</span></h2>
+    <div class="section__divider"></div>
+  </div>
+  <p>做双眼眼底疾病识别时，我常问自己：判断不同疾病时，另一只眼能提供多少有用的证据？从融合全局与局部特征，到按疾病类别提取双眼证据，我开始关注模型如何选择和融合不同来源的信息。做检索增强问答时，我遇到了相似的问题：证据不足时，是改写检索词继续查找，还是如实说明信息不够？研究生阶段，我希望在多模态大模型与智能体上继续探索：模型如何获取、筛选并利用证据。</p>
+</section>
 
 <!-- ============================================================
      RESEARCH SECTION
@@ -1923,6 +2119,10 @@
         <p class="paper-item__authors"><b>Haobo Zhang</b>, Xuan Yang, Liangming Wen</p>
         <p class="paper-item__venue">ISCEIC 2026 · The 7th International Symposium on Computer Engineering and Intelligent Communications</p>
         <p class="paper-item__role">医学图像 · 双眼眼底 · 多标签分类</p>
+        <details class="paper-item__abstract" hidden>
+          <summary>摘要</summary>
+          <p><!-- 待本人提供摘要 --></p>
+        </details>
       </div>
     </div>
 
@@ -1933,6 +2133,10 @@
         <p class="paper-item__authors"><b>Haobo Zhang</b>†, Zhike Qiu†, Xuan Yang, Liangming Wen</p>
         <p class="paper-item__venue">Biomedical Signal Processing and Control</p>
         <p class="paper-item__role">跨眼证据 · 类别条件门控 · 多标签诊断</p>
+        <details class="paper-item__abstract" hidden>
+          <summary>摘要</summary>
+          <p><!-- 待本人提供摘要 --></p>
+        </details>
       </div>
     </div>
 
@@ -1943,6 +2147,10 @@
         <p class="paper-item__authors">Xingliang Wang, Yongpan Sheng, <b>Haobo Zhang</b>, Qiuyue Fan, Xiangwei Lai</p>
         <p class="paper-item__venue">BlockSys 2026 · The 8th International Conference on Blockchain, Artificial Intelligence, and Trustworthy Systems</p>
         <p class="paper-item__role">NLP · 自杀风险检测 · 情绪上下文 · Emoji 表示</p>
+        <details class="paper-item__abstract" hidden>
+          <summary>摘要</summary>
+          <p><!-- 待本人提供摘要 --></p>
+        </details>
       </div>
     </div>
   </div>
@@ -1957,121 +2165,174 @@
   <h2 class="section__title reveal reveal-delay-1">项目作品</h2>
   <div class="section__divider reveal reveal-delay-2"></div>
 
-  <div class="works__grid">
+  <h3 class="works__heading">代表项目</h3>
+  <div class="works__grid works__grid--primary">
     <article class="project reveal">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 -32 400 224" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash0" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="3"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="6"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash0)">
-            <ellipse cx="141" cy="85" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="251" cy="107" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g filter="url(#inkWash0)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <path d="M-10 83 Q145 -20 322 76 Q153 171 -10 83Z" fill="currentColor" opacity=".13"/>
+            <path d="M0 83 Q149 -22 322 76 M24 91 Q143 158 306 84" stroke-width="2" opacity=".55"/>
+            <circle cx="167" cy="77" r="54" stroke-width="9" opacity=".28"/>
+            <circle cx="167" cy="77" r="45" stroke-width="2" opacity=".66"/>
+            <circle cx="167" cy="77" r="37" stroke-width="10" opacity=".35"/>
+            <circle cx="167" cy="77" r="28" fill="#101010" opacity=".72"/>
+            <circle cx="131" cy="48" r="5" fill="currentColor" opacity=".8"/>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">序</span>
         <span class="project__gua">离 · 离为目</span>
         <span class="project__meta">AIC 2026 · 全国二等奖</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">Medical AI · Full Stack</p>
-        <h3 class="project__title">瞳序 · 双眼协同眼底智能筛查系统</h3>
-        <p class="project__role">项目队长</p>
-        <p class="project__desc">集成 GLMRF-Net 与 CCEE-Net 双模型推理，支持双眼影像质检、类别条件证据展示、医生复核签署与病例版本留痕。</p>
+        <h4 class="project__title">瞳序 · 双眼协同眼底智能筛查系统</h4>
+        <dl class="project__facts">
+          <dt>个人贡献</dt><dd>担任队长，带队开发双眼协同筛查系统，支持医生复核签署与病例版本留痕。</dd>
+          <dt>核心技术</dt><dd>集成 GLMRF-Net 与 CCEE-Net 双模型推理，展示影像质检结果与类别条件证据。</dd>
+          <dt>获奖</dt><dd>AIC 算法创新赛全国总决赛二等奖</dd>
+        </dl>
         <p class="project__stack">Vue 3 · TypeScript · Spring Boot · MySQL · FastAPI · PyTorch</p>
       </div>
     </article>
 
     <article class="project reveal reveal-delay-1">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 -32 400 224" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash1" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="7"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="3"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash1)">
-            <ellipse cx="169" cy="105" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="239" cy="103" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g filter="url(#inkWash1)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <path d="M-10 87 Q70 70 144 90 T410 80 M-10 95 Q65 76 155 98 T410 87" stroke-width="3" opacity=".3"/>
+            <g transform="translate(146 87) rotate(-6)">
+              <ellipse rx="45" ry="10" stroke-width="3"/>
+              <ellipse rx="72" ry="17" opacity=".55"/>
+              <ellipse rx="101" ry="24" stroke-width="4" opacity=".5"/>
+              <ellipse rx="110" ry="27"/>
+              <ellipse rx="148" ry="36" opacity=".65"/>
+              <ellipse rx="185" ry="43" stroke-width="3" opacity=".32"/>
+              <ellipse rx="218" ry="49" opacity=".5"/>
+            </g>
+            <circle cx="139" cy="30" r="3" fill="currentColor"/>
+            <path d="M147 48q-13 17 0 17q11 0 0-17" fill="currentColor" opacity=".7"/>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">心</span>
         <span class="project__gua">坎 · 坎为险</span>
         <span class="project__meta">计算机设计大赛 · 全国二等奖</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">RAG · NLP · Full Stack</p>
-        <h3 class="project__title">VIS4SRD · 心理风险识别与援助联动系统</h3>
-        <p class="project__role">独立开发与部署</p>
-        <p class="project__desc">串联文本筛查、量表评估、知识问答与援助资源查询，问答模块采用三级分层检索，证据不足时自动改写关键词再检索。</p>
-        <a class="project__link" href="http://43.139.69.134/home" target="_blank" rel="noopener noreferrer">访问系统 →</a>
+        <h4 class="project__title">VIS4SRD · 心理风险识别与援助联动系统</h4>
+        <dl class="project__facts">
+          <dt>个人贡献</dt><dd>独立开发并部署系统，串联文本筛查、量表评估、知识问答与援助资源查询。</dd>
+          <dt>核心技术</dt><dd>按主题、子主题和文档分层检索，证据不足时改写关键词并二次检索。</dd>
+          <dt>获奖</dt><dd>中国大学生计算机设计大赛全国总决赛二等奖</dd>
+        </dl>
+        <div class="project__access"><a class="project__link" href="http://43.139.69.134/home" target="_blank" rel="noopener noreferrer">访问系统 →</a><span class="project__login">（需登录）</span></div>
       </div>
     </article>
 
     <article class="project reveal reveal-delay-2">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 -32 400 224" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash2" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="11"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="6"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash2)">
-            <ellipse cx="197" cy="85" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="227" cy="99" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g opacity=".23" fill="#f0ece4" filter="url(#inkWash2)">
+            <ellipse cx="98" cy="72" rx="140" ry="7"/>
+            <ellipse cx="268" cy="54" rx="118" ry="4"/>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+          <g filter="url(#inkWash2)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <circle cx="228" cy="40" r="16" fill="currentColor" opacity=".62"/>
+            <g fill="currentColor" stroke="none">
+              <path d="M-10 52L24 44 34 34 44 43 63 49 82 39 95 36 117 13 123 19 128 17 143 36 155 39 168 50 193 39 224 61 248 59 268 66 277 54 295 50 315 35 324 38 339 27 367 44 420 49V103H-10Z" opacity=".32"/>
+              <path d="M-10 70L15 71 38 58 51 56 58 49 84 67 110 56 126 46 136 59 145 58 161 71 183 77 215 67 229 66 249 51 261 52 278 63 297 56 321 68 339 69 380 50 410 67V104H-10Z" opacity=".62"/>
+              <path d="M-10 66Q38 65 81 88T230 91Q333 75 410 106V210H-10Z" fill="#151515"/>
+            </g>
+            <path d="M-5 80Q82 113 201 94T410 104 M-8 87Q76 122 215 99T405 112 M-9 96Q90 135 220 106T410 122 M-10 107Q97 147 230 114T410 138 M20 129Q90 159 245 124T410 149" stroke-width="2" opacity=".82"/>
+          </g>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">农</span>
         <span class="project__gua">坤 · 坤为地</span>
         <span class="project__meta">重庆市级大创 · 主持</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">Knowledge Graph · Multi-Agent</p>
-        <h3 class="project__title">智禾碳枢 · 农田碳效知识图谱平台</h3>
-        <p class="project__role">主持人 · 主导开发</p>
-        <p class="project__desc">基于本体模式组织农田碳效知识，3 个子智能体分工完成问答、参数抽取与算子选择，数值计算由代码执行。</p>
+        <h4 class="project__title">智禾碳枢 · 农田碳效知识图谱平台</h4>
+        <dl class="project__facts">
+          <dt>个人贡献</dt><dd>主持项目，主导平台开发，设计领域本体并构建农田碳效知识图谱。</dd>
+          <dt>核心技术</dt><dd>由 3 个子智能体分担问答、参数抽取和算子选择，数值计算交给代码执行。</dd>
+          <dt>立项</dt><dd>重庆市级大学生创新创业训练计划项目</dd>
+        </dl>
+        <!-- 待本人确认服务可访问 -->
         <a class="project__link" href="http://123.56.194.196:8080/#/login" target="_blank" rel="noopener noreferrer">访问平台 →</a>
       </div>
     </article>
 
+  </div>
+
+  <h3 class="works__heading">其他项目</h3>
+  <div class="works__grid works__grid--other">
     <article class="project reveal">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash3" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="5"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="9"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash3)">
-            <ellipse cx="155" cy="95" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="245" cy="105" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g filter="url(#inkWash3)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <path d="M70 -6V128 M130 37V134 M228 18V122" stroke-width="24" opacity=".27"/>
+            <path d="M101 -5L98 99 M158 28L156 125 M213 -5L207 111 M266 41L261 132" stroke-width="12" opacity=".66"/>
+            <path d="M59 18V102 M85 51V142 M107 11L105 113 M147 56L146 113 M168 4V95 M189 20V133 M217 37V133 M242 2V92 M272 43V128 M286 61V122" stroke-width="3"/>
+            <path d="M91 -6L90 84 M198 21V118 M232 40V96" stroke-width="6" opacity=".4"/>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="22" height="7" rx="1.5"/><rect x="350" y="86" width="22" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">医</span>
         <span class="project__gua">巽 · 巽为入</span>
-        <span class="project__meta">机器人大赛 · 全国三等奖</span>
+        <span class="project__meta">2025 · 机器人大赛全国三等奖</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">Medical Imaging · System</p>
-        <h3 class="project__title">视网深诊 · 多标签眼底疾病诊断系统</h3>
+        <h4 class="project__title">视网深诊 · 多标签眼底疾病诊断系统</h4>
         <p class="project__role">独立开发</p>
         <p class="project__desc">完成系统开发、前后端联调与模型推理结果展示，打通病例输入、模型调用与多标签预测结果呈现。</p>
       </div>
@@ -2079,58 +2340,79 @@
 
     <article class="project reveal reveal-delay-1">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash4" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="13"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="2"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash4)">
-            <ellipse cx="121" cy="95" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="221" cy="97" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g filter="url(#inkWash4)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <defs>
+              <pattern id="inkGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M0 32V0H32" stroke-width="1.4" opacity=".65"/>
+                <circle r="2.6" fill="currentColor" stroke="none"/>
+              </pattern>
+            </defs>
+            <path d="M5 17H315V140H5Z" fill="url(#inkGrid)" stroke="none"/>
+            <path d="M42 97Q93 111 131 56T267 91" stroke-width="40" opacity=".12"/>
+            <path d="M64 96H128V32H224V64H288" opacity=".72"/>
+            <g fill="currentColor"><circle cx="64" cy="96" r="4"/><circle cx="128" cy="32" r="4"/><circle cx="224" cy="64" r="4"/></g>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="54" height="7" rx="1.5"/><rect x="318" y="66" width="54" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">站</span>
         <span class="project__gua">乾 · 乾为天</span>
         <span class="project__meta">已上线</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">Web · Deployment</p>
-        <h3 class="project__title">ACM 算法研究实验室网站</h3>
+        <h4 class="project__title">ACM 算法研究实验室网站</h4>
         <p class="project__role">独立开发并上线</p>
         <p class="project__desc">将 Flask 动态网站迁移为静态化部署版本，完成 PC 与移动端适配，集中展示团队信息与算法研究成果。</p>
+        <!-- 待本人确认服务可访问 -->
         <a class="project__link" href="https://swuacmlab.dpdns.org/" target="_blank" rel="noopener noreferrer">访问网站 →</a>
       </div>
     </article>
 
     <article class="project reveal reveal-delay-2">
       <div class="project__cover">
-        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <filter id="inkWash5" x="-20%" y="-20%" width="140%" height="140%">
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="17"/>
-              <feDisplacementMap in="SourceGraphic" scale="38"/>
-              <feGaussianBlur stdDeviation="3"/>
+              <feDisplacementMap in="SourceGraphic" scale="3"/>
+              <feGaussianBlur stdDeviation=".55"/>
             </filter>
           </defs>
-          <g filter="url(#inkWash5)">
-            <ellipse cx="149" cy="75" rx="150" ry="46" fill="rgba(255,255,255,0.10)"/>
-            <ellipse cx="209" cy="93" rx="120" ry="30" fill="rgba(255,255,255,0.06)"/>
+          <g filter="url(#inkWash5)" color="#f0ece4" stroke="currentColor" fill="none" opacity=".48">
+            <path d="M-10 130Q105 128 166 74T334 12" stroke-width="30" opacity=".15"/>
+            <path d="M14 130Q117 113 178 66T305 18" stroke-width="9" opacity=".24"/>
+            <g fill="currentColor">
+              <path d="M86 55l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z M239 28l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/>
+              <circle cx="44" cy="115" r="3"/><circle cx="124" cy="97" r="4"/><circle cx="200" cy="49" r="3"/>
+              <circle cx="263" cy="102" r="2"/><circle cx="293" cy="28" r="2"/>
+              <path d="M110 37h1 M34 63h1 M49 39h1 M159 19h1 M78 105h1 M194 90h1 M172 116h1 M228 112h1 M289 73h1 M256 22h1 M63 89h1 M214 69h1 M125 61h1 M119 119h1 M158 55h1 M206 101h1 M305 117h1" stroke-width="3" stroke-linecap="round"/>
+            </g>
           </g>
-          <circle cx="345" cy="78" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
+        </svg>
+        <svg class="project__symbol" viewBox="310 34 70 70" aria-hidden="true">
+          <circle cx="345" cy="69" r="34" fill="none" stroke="rgba(255,255,255,0.10)" stroke-dasharray="1 5"/>
           <g class="project__trigram" fill="rgba(240,236,228,0.62)"><rect x="318" y="46" width="22" height="7" rx="1.5"/><rect x="350" y="46" width="22" height="7" rx="1.5"/><rect x="318" y="66" width="22" height="7" rx="1.5"/><rect x="350" y="66" width="22" height="7" rx="1.5"/><rect x="318" y="86" width="54" height="7" rx="1.5"/></g>
         </svg>
         <span class="project__glyph">教</span>
         <span class="project__gua">震 · 震为动</span>
         <span class="project__meta">国家级大创 · 成员</span>
       </div>
+      <!-- 待本人提供系统截图 -->
       <div class="project__body">
         <p class="project__cat">National Innovation Project</p>
-        <h3 class="project__title">星途科教 · 大数据驱动的科学教师培育工程</h3>
+        <h4 class="project__title">星途科教 · 大数据驱动的科学教师培育工程</h4>
         <p class="project__role">项目成员（创业训练项目）</p>
         <p class="project__desc">负责项目管理模式、风险预测及应对措施撰写，参与市场、行业与需求调研及市场预测数据分析。</p>
       </div>
@@ -2154,18 +2436,16 @@
   <div class="section__divider reveal reveal-delay-2"></div>
 
   <div class="honor-groups">
-  <div class="honor-col">
-    <div class="honor-group reveal">
+    <div class="honor-group">
       <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☰</span>荣誉称号</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2025 · 2026</span><span class="honor-list__name">国家奖学金</span><span class="honor-list__level">两次</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">2025—2026 学年综合考评</span><span class="honor-list__level">专业第一</span></li>
         <li><span class="honor-list__year">2025 · 2026</span><span class="honor-list__name">校级三好学生</span><span class="honor-list__level">两次</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">校级创新创业奖</span><span class="honor-list__level">西南大学</span></li>
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">优秀共青团员</span><span class="honor-list__level">西南大学</span></li>
       </ul>
     </div>
-    <div class="honor-group reveal reveal-delay-1">
+    <div class="honor-group">
       <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☲</span>国家级竞赛</h3>
       <ul class="honor-list">
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国机器人及人工智能大赛 · 人工智能创新赛</span><span class="honor-list__level">全国总决赛一等奖</span></li>
@@ -2174,33 +2454,50 @@
         <li><span class="honor-list__year">2025</span><span class="honor-list__name">中国机器人及人工智能大赛 · 人工智能创新赛</span><span class="honor-list__level">全国总决赛三等奖</span></li>
       </ul>
     </div>
-  </div>
-  <div class="honor-col">
-    <div class="honor-group reveal">
+    <div class="honor-group honor-group--wide">
       <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☵</span>省市级竞赛</h3>
       <ul class="honor-list">
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">AIC 算法创新赛 · AI+软件创新赛道</span><span class="honor-list__level">省级一等奖</span></li>
         <li><span class="honor-list__year">2026</span><span class="honor-list__name">蓝桥杯 · C/C++ 程序设计大学 A 组</span><span class="honor-list__level">重庆赛区二等奖</span></li>
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国高校计算机大赛 · 团体程序设计天梯赛</span><span class="honor-list__level">重庆市团队三等奖</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">中国高校计算机大赛 · 团体程序设计天梯赛</span><span class="honor-list__level">重庆市团队二等奖</span></li>
         <li><span class="honor-list__year">2025</span><span class="honor-list__name">重庆市大学生程序设计大赛</span><span class="honor-list__level">银奖</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">中国机器人及人工智能大赛 · 人工智能创新赛</span><span class="honor-list__level">重庆赛区一等奖</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">重庆市大学生数字经济创新应用大赛</span><span class="honor-list__level">二等奖</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">大学生“AI+信息素养”大赛</span><span class="honor-list__level">省级二等奖</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">睿抗机器人开发者大赛 · 编程技术赛道</span><span class="honor-list__level">重庆赛区三等奖</span></li>
-        <li><span class="honor-list__year">2024 · 2025</span><span class="honor-list__name">全国计算机能力挑战赛 · C 语言组</span><span class="honor-list__level">省级三等奖 ×2</span></li>
-      </ul>
-    </div>
-    <div class="honor-group reveal reveal-delay-1">
-      <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☷</span>校级竞赛</h3>
-      <ul class="honor-list">
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国国际大学生创新大赛 · 校内选拔赛</span><span class="honor-list__level">铜奖</span></li>
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">“含弘杯”大学生创业计划竞赛</span><span class="honor-list__level">铜奖</span></li>
-        <li><span class="honor-list__year">2026</span><span class="honor-list__name">“北斗之星”专项赛</span><span class="honor-list__level">银奖 ×2</span></li>
-        <li><span class="honor-list__year">2025</span><span class="honor-list__name">大学生“AI+信息素养”大赛 · 校赛</span><span class="honor-list__level">一等奖</span></li>
       </ul>
     </div>
   </div>
+  <button type="button" id="honorToggle" aria-expanded="false" aria-controls="honorMore">展开全部荣誉</button>
+  <div class="honor-scroll" id="honorMore" inert>
+    <div>
+      <div class="honor-groups">
+        <div class="honor-group">
+          <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☵</span>省市级竞赛</h3>
+          <ul class="honor-list">
+            <li><span class="honor-list__year">2026</span><span class="honor-list__name">AIC 算法创新赛 · AI+软件创新赛道</span><span class="honor-list__level">省级一等奖</span></li>
+            <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国高校计算机大赛 · 团体程序设计天梯赛</span><span class="honor-list__level">重庆市团队三等奖</span></li>
+            <li><span class="honor-list__year">2025</span><span class="honor-list__name">中国高校计算机大赛 · 团体程序设计天梯赛</span><span class="honor-list__level">重庆市团队二等奖</span></li>
+            <li><span class="honor-list__year">2025</span><span class="honor-list__name">中国机器人及人工智能大赛 · 人工智能创新赛</span><span class="honor-list__level">重庆赛区一等奖</span></li>
+            <li><span class="honor-list__year">2025</span><span class="honor-list__name">重庆市大学生数字经济创新应用大赛</span><span class="honor-list__level">二等奖</span></li>
+            <li><span class="honor-list__year">2025</span><span class="honor-list__name">大学生“AI+信息素养”大赛</span><span class="honor-list__level">省级二等奖</span></li>
+            <li><span class="honor-list__year">2025</span><span class="honor-list__name">睿抗机器人开发者大赛 · 编程技术赛道</span><span class="honor-list__level">重庆赛区三等奖</span></li>
+            <li><span class="honor-list__year">2024 · 2025</span><span class="honor-list__name">全国计算机能力挑战赛 · C 语言组</span><span class="honor-list__level">省级三等奖 ×2</span></li>
+          </ul>
+        </div>
+        <div class="honor-col">
+          <div class="honor-group">
+            <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☰</span>荣誉称号</h3>
+            <ul class="honor-list">
+              <li><span class="honor-list__year">2026</span><span class="honor-list__name">优秀共青团员</span><span class="honor-list__level">西南大学</span></li>
+            </ul>
+          </div>
+          <div class="honor-group">
+            <h3 class="honor-group__title"><span class="honor-group__gua" aria-hidden="true">☷</span>校级竞赛</h3>
+            <ul class="honor-list">
+              <li><span class="honor-list__year">2026</span><span class="honor-list__name">中国国际大学生创新大赛 · 校内选拔赛</span><span class="honor-list__level">铜奖</span></li>
+              <li><span class="honor-list__year">2026</span><span class="honor-list__name">“含弘杯”大学生创业计划竞赛</span><span class="honor-list__level">铜奖</span></li>
+              <li><span class="honor-list__year">2026</span><span class="honor-list__name">“北斗之星”专项赛</span><span class="honor-list__level">银奖 ×2</span></li>
+              <li><span class="honor-list__year">2025</span><span class="honor-list__name">大学生“AI+信息素养”大赛 · 校赛</span><span class="honor-list__level">一等奖</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2225,6 +2522,8 @@
         我习惯把模型做成能用的系统：“瞳序”把两个模型接进医生复核流程，VIS4SRD 和智禾碳枢都已部署上线。课外担任 ACM 算法研究实验室负责人和班级学习委员。
       </p>
 
+      <p class="about__paragraph reveal">论文 3 篇：第一作者 / 共同第一作者 2 篇，已录用 2 篇、审稿中 1 篇。</p>
+
       <div class="about__stats reveal">
         <div class="about__stat">
           <div class="about__stat-number">10/200</div>
@@ -2235,8 +2534,8 @@
           <div class="about__stat-label">国家奖学金</div>
         </div>
         <div class="about__stat">
-          <div class="about__stat-number">3</div>
-          <div class="about__stat-label">论文（2 篇一作）</div>
+          <div class="about__stat-number">3 <span>篇论文</span></div>
+          <div class="about__stat-label">已录用 2 · 审稿中 1</div>
         </div>
       </div>
     </div>
@@ -2398,11 +2697,11 @@
   'use strict';
 
   // LOADER
-  window.addEventListener('load', function() {
+  document.addEventListener('DOMContentLoaded', function() {
     setTimeout(function() {
       document.getElementById('loader').classList.add('hidden');
       document.getElementById('hero').classList.add('visible');
-    }, 800);
+    }, 220);
   });
 
   // CUSTOM CURSOR
@@ -2467,14 +2766,12 @@
   var mobileMenu = document.getElementById('navMobileMenu');
 
   hamburger.addEventListener('click', function() {
-    var isOpen = mobileMenu.classList.contains('open');
-    if (isOpen) {
-      mobileMenu.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
+    if (mobileMenu.classList.contains('open')) {
+      closeMobileMenu();
     } else {
       mobileMenu.classList.add('open');
       hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', '关闭菜单');
       document.body.style.overflow = 'hidden';
     }
   });
@@ -2482,8 +2779,26 @@
   function closeMobileMenu() {
     mobileMenu.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', '打开菜单');
     document.body.style.overflow = '';
   }
+
+  mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  document.querySelectorAll('.paper-item__abstract').forEach(function(abstract) {
+    abstract.hidden = !abstract.querySelector('p').textContent.trim();
+  });
+
+  var honorToggle = document.getElementById('honorToggle');
+  var honorMore = document.getElementById('honorMore');
+  honorToggle.addEventListener('click', function() {
+    var expanded = honorToggle.getAttribute('aria-expanded') !== 'true';
+    honorToggle.setAttribute('aria-expanded', String(expanded));
+    honorToggle.textContent = expanded ? '收起更多荣誉' : '展开全部荣誉';
+    honorMore.toggleAttribute('inert', !expanded);
+  });
 
   // SCROLL REVEAL
   var revealElements = document.querySelectorAll('.reveal');
@@ -2828,7 +3143,6 @@
   });
 
   hero.addEventListener('touchmove', function(e) {
-    e.preventDefault();
     var touch = e.touches[0];
     var rect = hero.getBoundingClientRect();
     var mx = touch.clientX - rect.left;
@@ -2842,12 +3156,12 @@
       lineWidth: 1,
     });
     inkParticles.push(createInkParticle(mx, my));
-  }, { passive: false });
+  }, { passive: true });
 
   // SMOOTH SCROLL FOR ANCHOR LINKS
   document.querySelectorAll('a[href^="#"]').forEach(function(a) {
     a.addEventListener('click', function(e) {
-      var target = document.querySelector(this.getAttribute('href'));
+      var target = document.getElementById(this.hash.slice(1) || 'hero');
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
